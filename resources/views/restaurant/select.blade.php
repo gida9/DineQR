@@ -9,18 +9,21 @@
     <p class="muted">{{ __('Select a restaurant to continue.') }}</p>
 
     @forelse ($memberships as $membership)
-        <article class="restaurant-card">
-            <h2>{{ $membership->restaurant->name }}</h2>
-            <p class="muted">{{ __(ucfirst($membership->role)) }}</p>
+        @php
+            $role = \App\Enums\RestaurantRole::from($membership->role);
+        @endphp
 
-            @if (\App\Enums\RestaurantRole::tryFrom($membership->role)?->allows('dashboard.view'))
-                <a class="button"
-                    href="{{ route('restaurants.dashboard', $membership->restaurant->slug) }}">
-                    {{ __('Open dashboard') }}
-                </a>
-            @else
-                <p class="muted">{{ __('Role workspace coming soon.') }}</p>
-            @endif
+        <article class="restaurant-card"
+                 data-role="{{ $role->value }}">
+            <h2>{{ app()->getLocale() === 'ar'
+                ? ($membership->restaurant->name_ar ?: $membership->restaurant->name)
+                : $membership->restaurant->name }}</h2>
+            <p class="muted">{{ __(ucfirst($role->value)) }}</p>
+
+            <a class="button"
+               href="{{ route($role->workspaceRoute(), $membership->restaurant->slug) }}">
+                {{ __($role->workspaceLabel()) }}
+            </a>
         </article>
     @empty
         <p>{{ __('No active restaurant memberships.') }}</p>

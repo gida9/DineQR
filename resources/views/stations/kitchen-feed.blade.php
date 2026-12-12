@@ -93,9 +93,11 @@
 
             @if($next)
                 <form method="POST"
-                      action="{{ route('stations.transition', [
-                          'kitchen', $code, $order->id
-                      ]) }}">
+                      action="{{ isset($transitionUrl)
+                          ? $transitionUrl($order)
+                          : route('stations.transition', [
+                              'kitchen', $code, $order->id
+                          ]) }}">
                     @csrf
                     <input type="hidden" name="status" value="{{ $next[0] }}">
                     <button>{{ $next[1] }}</button>

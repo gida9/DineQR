@@ -447,7 +447,6 @@
     "Your restaurants": "مطاعمي",
     "Select a restaurant to continue.": "اختر المطعم للمتابعة.",
     "Open dashboard": "فتح لوحة التحكم",
-    "Role workspace coming soon.": "مساحة العمل الخاصة بهذا الدور غير متاحة حاليًا.",
     "No active restaurant memberships.": "لا توجد عضويات مطاعم نشطة.",
     "Restaurant Management System": "نظام إدارة المطاعم",
     "DineQR — Restaurant Management System": "DineQR — نظام إدارة المطاعم",
@@ -579,5 +578,15 @@
     "Signature Premium": "تصميم فاخر",
     "Visual Experience": "تجربة بصرية",
     "Table :name": "طاولة :name",
-    "Save design to apply the selected layout to all customer links.": "احفظ التصميم لتطبيق القالب المحدد على جميع روابط العملاء."
+    "Save design to apply the selected layout to all customer links.": "احفظ التصميم لتطبيق القالب المحدد على جميع روابط العملاء.",
+    "Waiter Workspace": "مساحة عمل النادل",
+    "Kitchen Workspace": "مساحة عمل المطبخ",
+    "Open billing": "فتح الفواتير",
+    "Open kitchen workspace": "فتح مساحة عمل المطبخ",
+    "Open waiter workspace": "فتح مساحة عمل النادل",
+    "Order sent to kitchen.": "تم إرسال الطلب إلى المطبخ.",
+    "Order updated.": "تم تحديث الطلب.",
+    "Request resolved.": "تمت معالجة الطلب.",
+    "This order status change is not allowed.": "لا يُسمح بهذا التغيير في حالة الطلب.",
+    "This request was already handled.": "تمت معالجة هذا الطلب مسبقًا."
 }

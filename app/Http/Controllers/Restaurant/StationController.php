@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Restaurant;
 use App\Http\Controllers\Controller;
 use App\Models\Restaurant\QrRestaurant;
 use App\Services\Restaurant\OrderService;
+use App\Services\Restaurant\WorkspaceBoardService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -239,37 +240,11 @@ final class StationController extends Controller
             );
         }
 
-        $tables = $restaurant->tables()
-            ->where('is_active', true)
-            ->with(['sessions' => fn ($q) => $q->where('status', 'open')])
-            ->get();
+        $board = app(WorkspaceBoardService::class);
 
-        $products = $restaurant->products()
-            ->where('is_active', true)
-            ->whereHas('category', fn ($q) => $q->where('is_active', true))
-            ->with([
-                'modifierGroups' => fn ($groups) =>
-                    $groups
-                        ->where('is_active', true)
-                        ->where('restaurant_id', $restaurant->id)
-                        ->with([
-                            'options' => fn ($options) =>
-                                $options
-                                    ->where('is_active', true)
-                                    ->where('restaurant_id', $restaurant->id)
-                        ])
-            ])
-            ->orderBy('sort_order')
-            ->get();
-
-        $orders = $restaurant->orders()
-            ->where('order_type', 'dine_in')
-            ->whereNotNull('table_id')
-            ->whereIn('status', ['pending', 'accepted', 'preparing', 'ready'])
-            ->with(['table', 'items.product'])
-            ->latest()
-            ->limit(100)
-            ->get();
+        $tables = $board->waiterTables($restaurant);
+        $products = $board->waiterProducts($restaurant);
+        $orders = $board->waiterOrders($restaurant);
 
         $reference = (string) Str::uuid();
 
@@ -335,13 +310,8 @@ final class StationController extends Controller
             $request, 'kitchen', $code
         );
 
-        $orders = $restaurant->orders()
-            ->whereIn('status', [
-                'pending', 'accepted', 'preparing', 'ready'
-            ])
-            ->with(['items.product', 'table'])
-            ->oldest()
-            ->get();
+        $orders = app(WorkspaceBoardService::class)
+            ->kitchenOrders($restaurant);
 
         return $this->screen(
             'stations.kitchen-feed',
@@ -457,39 +427,10 @@ final class StationController extends Controller
             $request, 'waiter', $code
         );
 
-        $tables = $restaurant->tables()
-            ->with(['sessions' => fn ($q) =>
-                $q->where('status', 'open')])
-            ->get()
-            ->map(function ($table) {
+        $board = app(WorkspaceBoardService::class);
 
-                $reserved = $table->reserved_until &&
-                    \Illuminate\Support\Carbon::parse(
-                        $table->reserved_until
-                    )->isFuture();
-
-                $state = !$table->is_active
-                    ? 'disabled'
-                    : ($table->sessions->isNotEmpty()
-                        ? 'occupied'
-                        : ($reserved ? 'reserved' : 'available'));
-
-                return [
-                    'id' => $table->id,
-                    'state' => $state,
-                ];
-            });
-
-        $orders = $restaurant->orders()
-            ->where('order_type', 'dine_in')
-            ->whereNotNull('table_id')
-            ->whereIn('status', [
-                'pending', 'accepted', 'preparing', 'ready'
-            ])
-            ->with(['table', 'items.product'])
-            ->latest()
-            ->limit(100)
-            ->get();
+        $tables = $board->tableStates($restaurant);
+        $orders = $board->waiterOrders($restaurant);
 
         $html = view(
             'stations.waiter-orders',

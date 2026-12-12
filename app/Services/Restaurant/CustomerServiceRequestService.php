@@ -3,6 +3,8 @@
 namespace App\Services\Restaurant;
 
 use App\Models\Restaurant\QrRestaurant;
+use App\Models\Restaurant\QrRestaurantUser;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 final class CustomerServiceRequestService
@@ -174,6 +176,66 @@ final class CustomerServiceRequestService
                     'status' => 'resolved',
                     'resolved_by' => $current->id,
                     'resolved_by_name' => $current->name,
+                    'resolved_at' => now(),
+                    'updated_at' => now(),
+                ]);
+        });
+    }
+
+    /**
+     * Resolve a request on behalf of a signed-in employee.
+     *
+     * Separate from resolve(), which serves station-code waiter links.
+     */
+    public function resolveByEmployee(
+        QrRestaurant $restaurant,
+        User $employee,
+        int $id
+    ): void {
+        DB::transaction(function () use ($restaurant, $employee, $id) {
+            $restaurant = QrRestaurant::query()
+                ->lockForUpdate()
+                ->findOrFail($restaurant->id);
+
+            QrRestaurantUser::query()
+                ->where('restaurant_id', $restaurant->id)
+                ->where('user_id', $employee->id)
+                ->lockForUpdate()
+                ->first();
+
+            app(RestaurantContext::class)->authorize(
+                $employee,
+                $restaurant,
+                'orders.create'
+            );
+
+            $row = DB::table('qr_service_requests')
+                ->where('restaurant_id', $restaurant->id)
+                ->lockForUpdate()
+                ->find($id);
+
+            abort_unless($row, 404);
+
+            abort_unless(
+                $row->status === 'pending',
+                409,
+                'This request was already handled.'
+            );
+
+            $restaurant->sessions()
+                ->where('status', 'open')
+                ->lockForUpdate()
+                ->findOrFail($row->session_id);
+
+            DB::table('qr_service_requests')
+                ->where('restaurant_id', $restaurant->id)
+                ->where('id', $id)
+                ->where('status', 'pending')
+                ->update([
+                    'status' => 'resolved',
+                    'resolved_by' => null,
+                    'resolved_by_user_id' => $employee->id,
+                    'resolved_by_name' => mb_substr($employee->name, 0, 100),
                     'resolved_at' => now(),
                     'updated_at' => now(),
                 ]);

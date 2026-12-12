@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Restaurant;
 
+use App\Enums\RestaurantRole;
 use App\Http\Controllers\Controller;
 use App\Models\Restaurant\QrRestaurant;
 use App\Models\Restaurant\QrRestaurantUser;
@@ -21,10 +22,18 @@ final class PortalController extends Controller
             ->with('restaurant')
             ->get();
 
+        // Memberships carrying an unknown role are not offered at all.
+        $memberships = $memberships
+            ->filter(fn ($membership) =>
+                RestaurantRole::tryFrom($membership->role) !== null)
+            ->values();
+
         if ($memberships->count() === 1) {
+            $membership = $memberships->first();
+
             return redirect()->route(
-                'restaurants.dashboard',
-                ['restaurant' => $memberships->first()->restaurant]
+                RestaurantRole::from($membership->role)->workspaceRoute(),
+                ['restaurant' => $membership->restaurant]
             );
         }
 

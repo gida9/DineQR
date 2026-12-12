@@ -43,9 +43,11 @@
     @if($order->status === 'ready')
 
         <form method="POST"
-              action="{{ route('stations.transition', [
-                  'waiter', $code, $order->id
-              ]) }}">
+              action="{{ isset($transitionUrl)
+                  ? $transitionUrl($order)
+                  : route('stations.transition', [
+                      'waiter', $code, $order->id
+                  ]) }}">
 
             @csrf
 

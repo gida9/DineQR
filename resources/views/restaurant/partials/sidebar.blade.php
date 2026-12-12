@@ -8,6 +8,8 @@
         ['Menu Builder & Publish', 'theme.manage', 'restaurants.builder.edit', 'purple', 'palette'],
         ['Drive-Thru', 'orders.manage', 'restaurants.drive-thru.index', 'blue', 'car'],
         ['Live Orders', 'orders.view', 'restaurants.orders.index', 'blue', 'orders'],
+        ['Kitchen Workspace', 'kitchen.manage', 'restaurants.work.kitchen', 'teal', 'kitchen'],
+        ['Waiter Workspace', 'orders.create', 'restaurants.work.waiter', 'teal', 'waiter'],
         ['Vehicle Bills', 'payments.manage', 'restaurants.vehicle-bills.index', 'blue', 'car'],
         ['Payment History', 'payments.manage', 'restaurants.payments.history', 'green', 'receipt'],
         ['Cashier & Bills', 'payments.manage', 'restaurants.billing.index', 'green', 'wallet'],

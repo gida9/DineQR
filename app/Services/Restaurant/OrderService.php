@@ -4,6 +4,8 @@ namespace App\Services\Restaurant;
 
 use App\Models\Restaurant\QrRestaurant;
 use App\Models\Restaurant\QrOrder;
+use App\Models\Restaurant\QrRestaurantUser;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -17,10 +19,17 @@ final class OrderService
         ?int $tokenId,
         string $reference,
         ?int $waiterId = null,
-        ?string $waiterProof = null
+        ?string $waiterProof = null,
+        ?User $employee = null
     ): QrOrder {
+        // An order has exactly one origin: QR token, station link or employee.
+        abort_if(
+            $employee !== null && ($waiterId !== null || $tokenId !== null),
+            422
+        );
+
         return DB::transaction(function () use (
-            $restaurant, $tableId, $items, $tokenId, $reference, $waiterId, $waiterProof
+            $restaurant, $tableId, $items, $tokenId, $reference, $waiterId, $waiterProof, $employee
         ) {
             $restaurant = QrRestaurant::query()
                 ->lockForUpdate()
@@ -51,7 +60,21 @@ final class OrderService
             $token = null;
             $waiter = null;
 
-            if ($waiterId !== null) {
+            if ($employee !== null) {
+                // Re-check the membership inside the transaction so a role
+                // revoked mid-request cannot still place an order.
+                QrRestaurantUser::query()
+                    ->where('restaurant_id', $restaurant->id)
+                    ->where('user_id', $employee->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                app(RestaurantContext::class)->authorize(
+                    $employee,
+                    $restaurant,
+                    'orders.create'
+                );
+            } elseif ($waiterId !== null) {
                 $waiter = DB::table('qr_waiter_links')
                     ->where('restaurant_id', $restaurant->id)
                     ->where('is_active', true)
@@ -85,6 +108,7 @@ final class OrderService
                 ->where('table_id', $tableId)
                 ->where('token_id', $token?->id)
                 ->where('waiter_link_id', $waiter?->id)
+                ->where('created_by_user_id', $employee?->id)
                 ->first();
 
             if ($existing) {
@@ -199,10 +223,11 @@ final class OrderService
                 'session_id' => $sessionId,
                 'token_id' => $token?->id,
                 'waiter_link_id' => $waiter?->id,
-                'waiter_name' => $waiter?->name,
+                'created_by_user_id' => $employee?->id,
+                'waiter_name' => $waiter?->name ?? $employee?->name,
                 'public_id' => $reference,
                 'code' => 'DQ-'.Str::upper(Str::random(12)),
-                'source' => $waiter ? 'waiter' : 'qr',
+                'source' => ($waiter || $employee) ? 'waiter' : 'qr',
                 'order_type' => 'dine_in',
                 'status' => 'pending',
                 'payment_status' => 'unpaid',
@@ -223,7 +248,8 @@ final class OrderService
                 'restaurant_id' => $restaurant->id,
                 'order_id' => $order->id,
                 'to_status' => 'pending',
-                'actor_type' => $waiter ? 'waiter' : 'qr',
+                'actor_type' => ($waiter || $employee) ? 'waiter' : 'qr',
+                'user_id' => $employee?->id,
                 'created_at' => now(),
             ]);
 

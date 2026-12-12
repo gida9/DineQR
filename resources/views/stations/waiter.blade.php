@@ -2,7 +2,7 @@
 
 @section('content')
 
-<h1>{{ __('Waiter Station') }}</h1>
+<h1>{{ isset($employee) ? __('Waiter Workspace') : __('Waiter Station') }}</h1>
 <p class="muted">{{ __('Select a table and create an order.') }}</p>
 
 
@@ -18,7 +18,7 @@
       data-old-items="{{ json_encode(old('items', []),
           JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
       data-currency="{{ $restaurant->currency }}"
-      action="{{ route('stations.order', $code) }}">
+      action="{{ $orderUrl ?? route('stations.order', $code) }}">
 
     @csrf
     <input type="hidden" name="reference" value="{{ $reference }}">
@@ -138,7 +138,7 @@
 </p>
 
 <div id="dq-waiter-orders"
-     data-feed="{{ route('stations.waiter-feed', $code) }}">
+     data-feed="{{ $feedUrl ?? route('stations.waiter-feed', $code) }}">
 
     @include('stations.waiter-orders')
 

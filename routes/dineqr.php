@@ -63,3 +63,5 @@ require __DIR__.'/customer-services.php';
 require __DIR__.'/ratings.php';
 
 require __DIR__.'/modifiers.php';
+
+require __DIR__.'/employee-workspaces.php';

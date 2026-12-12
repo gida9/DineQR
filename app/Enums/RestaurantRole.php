@@ -55,6 +55,32 @@ enum RestaurantRole: string
         };
     }
 
+    /**
+     * Named route of the screen this role lands on after login.
+     */
+    public function workspaceRoute(): string
+    {
+        return match ($this) {
+            self::Owner, self::Manager => 'restaurants.dashboard',
+            self::Cashier => 'restaurants.billing.index',
+            self::Kitchen => 'restaurants.work.kitchen',
+            self::Waiter => 'restaurants.work.waiter',
+        };
+    }
+
+    /**
+     * Translation key for the button that opens the role workspace.
+     */
+    public function workspaceLabel(): string
+    {
+        return match ($this) {
+            self::Owner, self::Manager => 'Open dashboard',
+            self::Cashier => 'Open billing',
+            self::Kitchen => 'Open kitchen workspace',
+            self::Waiter => 'Open waiter workspace',
+        };
+    }
+
     public function allows(string $permission): bool
     {
         return in_array(

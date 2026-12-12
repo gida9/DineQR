@@ -401,3 +401,39 @@
     margin-block: 4px;
 }
 
+
+/* DINEQR EMPLOYEE WORKSPACES V1 */
+
+.dq-employee-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-inline-start: auto;
+    text-align: end;
+}
+
+.dq-employee-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dq-employee-actions form {
+    margin: 0;
+}
+
+.dq-employee-actions .button {
+    text-decoration: none;
+}
+
+@media (max-width: 760px) {
+    .dq-station-header {
+        flex-wrap: wrap;
+    }
+
+    .dq-employee-identity {
+        margin-inline-start: 0;
+        text-align: start;
+    }
+}

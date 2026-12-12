@@ -15,7 +15,7 @@
 <p id="station-connection" class="muted">{{ __('Connecting...') }}</p>
 
 <div id="station-feed"
-     data-url="{{ route('stations.feed', $code) }}">
+     data-url="{{ $feedUrl ?? route('stations.feed', $code) }}">
     Loading orders...
 </div>
 

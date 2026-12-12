@@ -29,10 +29,12 @@
 
         <form method="POST"
               data-service-resolve
-              action="{{ route(
-                  'stations.services.resolve',
-                  [$code, $item->id]
-              ) }}">
+              action="{{ isset($resolveUrl)
+                  ? $resolveUrl($item)
+                  : route(
+                      'stations.services.resolve',
+                      [$code, $item->id]
+                  ) }}">
             @csrf
             <button type="submit">
                 {{ __('Mark resolved') }}

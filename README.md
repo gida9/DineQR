@@ -40,7 +40,19 @@ Pending -> Accepted -> Preparing -> Ready
         |
         v
      Billing
+## Employee Workspaces
 
+Dedicated role-based workspaces for restaurant employees:
+
+- Owner workspace.
+- Manager workspace.
+- Cashier workspace.
+- Kitchen workspace.
+- Waiter workspace.
+- Employee order creation and status tracking.
+- Kitchen-to-waiter order handoff.
+- Customer service request assignment and resolution.
+- Employee activity tracking through user-linked records.
 ## Technology Stack
 
 - Backend: PHP 8.4, Laravel
