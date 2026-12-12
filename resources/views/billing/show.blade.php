@@ -1,5 +1,5 @@
 @extends('layouts.workspace')
-@section('title', 'Table Bill | DineQR')
+@section('title', __('Table Bill').' | DineQR')
 
 @section('content')
 
@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="{{ asset('css/dineqr/restaurant-brand.css') }}">
 
 <a href="{{ route('restaurants.billing.index', $restaurant->slug) }}">
-    Back to cashier
+    {{ __('Back to cashier') }}
 </a>
 
 <div class="dq-bill-layout">
@@ -17,15 +17,15 @@
 
     <x-dineqr.restaurant-brand :restaurant="$restaurant"/>
 
-    <h1>{{ $session->table?->name }} — Bill</h1>
-    <p class="muted">Session #{{ $session->id }}</p>
+    <h1>{{ __(':table — Bill', ['table' => $session->table?->name]) }}</h1>
+    <p class="muted">{{ __('Session #:id', ['id' => $session->id]) }}</p>
 
     @foreach($orders as $order)
 
         <h3>{{ $order->code }}</h3>
 
         <p class="muted">
-            {{ ucfirst($order->source) }}
+            {{ __(ucfirst($order->source)) }}
             · {{ __(ucfirst($order->status)) }}
             @if($order->waiter_name)
                 · {{ $order->waiter_name }}
@@ -69,11 +69,11 @@
                             data-dq-item-check
                             disabled
                             {{ $availableUnits < 1 ? 'disabled' : '' }}>
-                        <span>Select for item payment</span>
+                        <span>{{ __('Select for item payment') }}</span>
                     </label>
 
                     <label class="dq-item-payment-quantity">
-                        Quantity
+                        {{ __('Quantity') }}
                         <input
                             type="number"
                             form="dq-payment-form"
@@ -86,8 +86,11 @@
                     </label>
 
                     <small class="dq-item-payment-status">
-                        {{ $paidUnits }} paid · {{ $availableUnits }} available
-                        · {{ $item->qty }} total
+                        {{ __(':paid paid · :available available · :total total', [
+                            'paid' => $paidUnits,
+                            'available' => $availableUnits,
+                            'total' => $item->qty,
+                        ]) }}
                     </small>
                 </div>
 
@@ -126,11 +129,10 @@
 
         <div class="dq-share-bill-panel">
 
-            <h3>Share table bill</h3>
+            <h3>{{ __('Share table bill') }}</h3>
 
             <p class="muted">
-                Share this temporary link only with current
-                diners at this table. Valid for 10 minutes.
+                {{ __('Share this temporary link only with current diners at this table. Valid for 10 minutes.') }}
             </p>
 
             <input readonly
@@ -147,7 +149,7 @@
             <button type="button"
                     id="dq-copy-bill-link"
                     class="secondary">
-                Copy customer bill link
+                {{ __('Copy customer bill link') }}
             </button>
 
             <small id="dq-bill-copy-message"
@@ -188,11 +190,11 @@
                 </select>
             </label>
 
-            <label>Payment mode
+            <label>{{ __('Payment mode') }}
                 <select name="mode" id="dq-payment-mode" required>
                     <option value="full">{{ __('Full payment') }}</option>
                     <option value="partial">{{ __('Partial payment') }}</option>
-                    <option value="items">Pay selected items</option>
+                    <option value="items">{{ __('Pay selected items') }}</option>
 
                 </select>
             </label>
@@ -204,7 +206,7 @@
             </label>
 
             <label id="dq-parts-field" hidden>
-                Divide remaining balance by
+                {{ __('Divide remaining balance by') }}
                 <input type="number" name="parts"
                        min="2" max="20" value="2" disabled>
             </label>
@@ -213,18 +215,17 @@
                class="dq-items-payment-preview"
                data-currency="{{ $currency }}"
                hidden>
-                Selected items total:
+                {{ __('Selected items total:') }}
                 <strong id="dq-items-payment-total">0.00</strong>
                 {{ $currency }}
             </p>
 
-            <label>External transaction reference
+            <label>{{ __('External transaction reference') }}
                 <input name="external_reference" maxlength="100">
             </label>
 
             <p class="muted">
-                Record only funds already received.
-                This does not process an online card payment.
+                {{ __('Record only funds already received. This does not process an online card payment.') }}
             </p>
 
             <button>{{ __('Record payment') }}</button>
@@ -233,7 +234,7 @@
 
     @elseif(!$canSettle && $remaining > 0)
 
-        <p>All orders must be served before settlement.</p>
+        <p>{{ __('All orders must be served before settlement.') }}</p>
 
     @endif
 
@@ -245,14 +246,14 @@
               ]) }}">
 
             @csrf
-            <button>Close session &amp; release table</button>
+            <button>{{ __('Close session & release table') }}</button>
 
         </form>
 
     @endif
 
     @if($session->status === 'closed')
-        <span class="status-pill pastel-green">Session closed</span>
+        <span class="status-pill pastel-green">{{ __('Session closed') }}</span>
     @endif
 
 </section>
