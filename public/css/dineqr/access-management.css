@@ -1,0 +1,272 @@
+/* DineQR Access Management */
+
+.dq-access-page {
+    display: grid;
+    gap: 26px;
+}
+
+.dq-access-heading,
+.dq-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dq-access-heading h1,
+.dq-section-heading h2 {
+    margin: 0;
+}
+
+.dq-access-heading p,
+.dq-section-heading p {
+    margin: 6px 0;
+}
+
+.dq-access-eyebrow {
+    color: #71717a;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.dq-access-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dq-access-summary {
+    border: 1px solid #e5e5e9;
+    border-radius: 14px;
+    background: #fff;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dq-summary-body {
+    display: grid;
+    gap: 5px;
+    flex: 1;
+}
+
+.dq-access-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 11px;
+}
+
+.dq-access-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.dq-icon-kitchen {
+    color: #7c3aed;
+    background: #f3e8ff;
+}
+
+.dq-icon-waiter {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.dq-summary-body small,
+.dq-access-name small {
+    color: #71717a;
+    font-size: 12px;
+}
+
+.dq-active-count {
+    background: #ecfdf5;
+    color: #059669;
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+.dq-access-section {
+    display: grid;
+    gap: 16px;
+}
+
+.dq-access-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.dq-access-card,
+.dq-access-empty {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e5e5e9;
+    border-radius: 14px;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+.dq-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dq-access-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.dq-access-name h3 {
+    font-size: 15px;
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+}
+
+.dq-access-status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 6px;
+}
+
+.dq-access-status.is-active {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.dq-access-status.is-disabled {
+    background: #f4f4f5;
+    color: #71717a;
+}
+
+.dq-access-link {
+    margin: 20px 0 14px;
+}
+
+.dq-access-link label {
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.dq-copy-row {
+    display: flex;
+    gap: 6px;
+}
+
+.dq-copy-row input {
+    min-width: 0;
+    flex: 1;
+    font-size: 11px;
+    text-overflow: ellipsis;
+}
+
+.dq-copy-row button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+}
+
+.dq-open-station {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    background: #171717;
+    color: white;
+}
+
+.dq-card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 14px;
+    border-top: 1px solid #ededf0;
+}
+
+.dq-card-actions button {
+    padding: 9px 12px;
+    font-size: 11px;
+}
+
+.dq-card-actions form {
+    margin-left: auto;
+}
+
+.dq-disable-button {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.dq-access-empty {
+    grid-column: 1 / -1;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 30px 18px;
+}
+
+.dq-access-empty p {
+    margin: 0;
+}
+
+.dq-access-dialog {
+    border: 1px solid #e5e5e9;
+    border-radius: 18px;
+    padding: 24px;
+    width: min(460px, 92vw);
+    max-height: 85vh;
+    box-sizing: border-box;
+    color: #171717;
+    background: white;
+    overflow: auto;
+}
+
+.dq-access-dialog::backdrop {
+    background: rgba(0, 0, 0, .38);
+}
+
+.dq-dialog-heading,
+.dq-dialog-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.dq-dialog-heading h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.dq-access-dialog form {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.dq-dialog-actions {
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+@media (max-width: 720px) {
+    .dq-access-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .dq-access-heading,
+    .dq-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

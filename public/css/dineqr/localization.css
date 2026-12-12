@@ -1,0 +1,132 @@
+
+/* DineQR localization foundation */
+
+.dq-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dq-topbar-actions form {
+    margin: 0;
+}
+
+.dq-language-switch button {
+    min-width: 78px;
+    font-size: 13px;
+}
+
+html[dir="rtl"] .workspace-shell {
+    direction: rtl;
+}
+
+html[dir="rtl"] .workspace-sidebar {
+    border-right: 0;
+    border-inline-end: 1px solid var(--border);
+}
+
+html[dir="rtl"] .workspace-nav,
+html[dir="rtl"] .workspace-content {
+    text-align: start;
+}
+
+html[dir="rtl"] .nav-active::before {
+    left: auto;
+    right: 0;
+}
+
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .workspace-nav small,
+html[dir="rtl"] .workspace-restaurant .muted {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[readonly],
+html[dir="rtl"] input[name="code"] {
+    direction: ltr;
+    text-align: start;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] button,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+    font-family: inherit;
+}
+
+@media (max-width: 600px) {
+    .dq-topbar-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* DINEQR TOPBAR ICONS V2 */
+
+.dq-topbar-actions {
+    gap: 6px;
+}
+
+.dq-topbar-actions button.dq-topbar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ececf1;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #62626b;
+    box-sizing: border-box;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.dq-topbar-icon svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.dq-topbar-actions button.dq-topbar-icon:hover {
+    background: #f8f8fb;
+    color: #171717;
+    border-color: #e4e4ea;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    transform: translateY(-1px);
+}
+
+.dq-topbar-actions button.dq-topbar-icon:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.dq-topbar-actions button.dq-logout-icon:hover {
+    background: #fff8f8;
+    color: #c2410c;
+    border-color: #f3dddd;
+}
+
+.dq-topbar-icon:focus-visible {
+    outline: 2px solid rgba(230, 34, 151, 0.28);
+    outline-offset: 2px;
+}
+
+html[dir="rtl"] .dq-logout-icon svg {
+    transform: scaleX(-1);
+}

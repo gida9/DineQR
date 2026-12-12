@@ -1,0 +1,303 @@
+/* DINEQR CUSTOMER DESIGN SYSTEM */
+
+body.dq-unified {
+    min-height: 100vh;
+    margin: 0;
+    isolation: isolate;
+    color: var(--dq-theme-text-color, #27272a);
+    background: var(--dq-theme-background-color, #fafafa);
+    font-family: var(--dq-theme-font-family, system-ui);
+    font-size: var(--dq-theme-font-size-base, 16px);
+    font-weight: var(--dq-theme-font-weight, 400);
+}
+
+.dq-theme-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--dq-theme-image, none);
+    background-size: cover;
+    background-position: center;
+    opacity: var(--dq-theme-background-opacity, 1);
+}
+
+.dq-unified h1,
+.dq-unified h2,
+.dq-unified h3 {
+    color: var(--dq-theme-heading-color, #171717);
+}
+
+.dq-unified h1 {
+    font-size: var(--dq-theme-heading-font-size, 24px);
+    line-height: 1.35;
+}
+
+.dq-unified .muted {
+    color: var(--dq-theme-muted-text-color, #71717a);
+}
+
+.dq-unified .customer-top {
+    color: var(--dq-theme-header-text-color, #171717);
+    background: var(--dq-theme-header-bg-color, #fff);
+}
+
+.dq-unified .customer-brand .dq-restaurant-brand {
+    flex-direction: row;
+    align-items: center;
+    text-align: start;
+}
+
+.dq-unified .dq-restaurant-logo {
+    width: var(--dq-theme-logo-size, 60px);
+    height: var(--dq-theme-logo-size, 60px);
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.dq-unified .customer-brand .dq-restaurant-logo {
+    width: clamp(30px, var(--dq-theme-logo-size, 48px), 72px);
+    height: 44px;
+    object-fit: contain;
+}
+
+.dq-unified .dq-brand-fallback {
+    background: var(--dq-theme-button-bg-color, #171717);
+    color: var(--dq-theme-button-text-color, #fff);
+}
+
+.dq-unified .customer-categories a,
+.dq-unified .customer-categories button {
+    background: var(--dq-theme-category-bg-color, #f4f4f5);
+    color: var(--dq-theme-category-text-color, #171717);
+    border: 0;
+    border-radius: 24px;
+    white-space: nowrap;
+}
+
+.dq-unified button:not(.secondary):not(:disabled),
+.dq-unified .button:not(.secondary),
+.dq-unified .dq-theme-action {
+    background: var(--dq-theme-button-bg-color, #171717);
+    color: var(--dq-theme-button-text-color, #fff);
+    border-color: var(--dq-theme-button-bg-color, #171717);
+}
+
+.dq-unified .secondary {
+    color: var(--dq-theme-primary-color, #171717);
+    background: var(--dq-theme-secondary-color, #f4f4f5);
+}
+
+.dq-unified .dish-body > strong,
+.dq-unified .dq-bill-product-price,
+.dq-unified .dq-bill-total > strong,
+.dq-unified .dq-bill-line > strong,
+.dq-unified .dq-preview-price,
+.dq-unified #cart-total,
+.dq-unified #dq-review-total {
+    color: var(--dq-theme-price-color, #171717);
+}
+
+.dq-unified .customer-product,
+.dq-unified .dq-bill-panel,
+.dq-unified .dq-review-panel,
+.dq-unified .dq-vehicle-panel {
+    background: color-mix(in srgb, var(--dq-theme-background-color, #fafafa) 96%, var(--dq-theme-heading-color, #171717) 4%);
+    border: 1px solid color-mix(in srgb, var(--dq-theme-heading-color, #171717) 14%, transparent);
+    border-radius: 18px;
+}
+
+.dq-unified .dish-body p {
+    font-size: var(--dq-theme-description-font-size, 14px);
+    line-height: 1.6;
+}
+
+.dq-unified .dq-welcome-header {
+    background: transparent;
+    padding: 20px 0;
+    border: 0;
+}
+
+.dq-unified .dq-welcome-header .dq-restaurant-brand {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.dq-unified[data-logo-alignment=left]
+.dq-welcome-header .dq-restaurant-brand {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.dq-unified[data-logo-alignment=right]
+.dq-welcome-header .dq-restaurant-brand {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.dq-unified.dq-logo-card .dq-welcome-header {
+    background: var(--dq-theme-header-bg-color, #fff);
+    color: var(--dq-theme-header-text-color, #171717);
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.dq-unified .dq-welcome-copy {
+    text-align: center;
+    margin: 28px 0;
+}
+
+.dq-unified .dq-welcome-copy h1 {
+    margin: 0 0 10px;
+}
+
+.dq-unified .dq-landing-action {
+    background: var(--dq-theme-button-bg-color, #171717);
+    color: var(--dq-theme-button-text-color, #fff);
+    border-color: transparent;
+    border-radius: 18px;
+}
+
+.dq-unified .dq-landing-action .dq-action-icon,
+.dq-unified .dq-landing-action > svg {
+    background: transparent;
+    color: inherit;
+}
+
+.dq-unified .dq-landing-actions
+.dq-landing-action:nth-child(2) {
+    background: var(--dq-theme-secondary-color, #f4f4f5);
+    color: var(--dq-theme-text-color, #27272a);
+}
+
+.dq-custom-menu-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+
+
+
+
+.dq-preview-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.dq-preview-stage {
+    padding: 0;
+}
+
+.dq-preview-stage [hidden] {
+    display: none !important;
+}
+
+.dq-preview-menu-header,
+.dq-preview-actions,
+.dq-review-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dq-preview-item,
+.dq-review-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e9e9ed;
+}
+
+
+
+
+
+.dq-phone-preview .customer-categories button {
+    margin: 0;
+    padding: 9px 12px;
+}
+
+.dq-phone-preview .customer-categories
+button[aria-pressed=true] {
+    background: var(--dq-theme-button-bg-color, #171717);
+    color: var(--dq-theme-button-text-color, #fff);
+}
+
+.dq-preview-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dq-preview-price-row button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+}
+
+.dq-preview-cart-panel {
+    background: var(--dq-theme-background-color, #fff);
+    border: 1px solid #e9e9ed;
+    border-radius: 18px;
+    padding: 14px;
+}
+
+.dq-preview-cart-item {
+    display: grid;
+    grid-template-columns: 52px minmax(0,1fr) auto;
+    gap: 10px;
+}
+
+.dq-preview-cart-item .dq-product-thumbnail {
+    width: 52px;
+    height: 52px;
+}
+
+.dq-preview-wide {
+    width: 100%;
+    border-radius: 14px;
+}
+
+.dq-preview-empty {
+    grid-column: 1 / -1;
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.dq-review-dialog {
+    width: min(94vw,560px);
+    max-height: 85vh;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    overflow: auto;
+}
+
+.dq-review-dialog::backdrop {
+    background: rgba(0,0,0,.45);
+}
+
+.dq-review-panel {
+    padding: 20px;
+}
+
+.dq-review-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    font-weight: 700;
+}

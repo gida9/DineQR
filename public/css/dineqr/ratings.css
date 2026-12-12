@@ -1,0 +1,188 @@
+.dq-rating-panel {
+    margin-block: 20px 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.dq-rating-panel h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.dq-rating-form {
+    display: grid;
+    gap: 14px;
+}
+
+.dq-rating-form fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.dq-rating-form legend {
+    font-size: 13px;
+    color: #71717a;
+    margin: 0 auto 12px;
+}
+
+.dq-star-picker {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    direction: ltr;
+}
+
+.dq-star-picker label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 44px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.dq-star-picker input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.dq-star-picker span {
+    color: #d4d4d8;
+    font-size: 34px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.dq-star-picker .selected span,
+.dq-star-picker input:checked + span,
+.dq-saved-stars .selected {
+    color: #f5b942;
+}
+
+.dq-star-picker label:focus-within {
+    outline: 2px solid #71717a;
+    border-radius: 6px;
+}
+
+.dq-rating-form textarea {
+    resize: vertical;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    font: inherit;
+}
+
+.dq-rating-form button {
+    width: 100%;
+    min-height: 42px;
+}
+
+.dq-saved-stars {
+    display: flex;
+    gap: 4px;
+    direction: ltr;
+    font-size: 23px;
+    color: #d4d4d8;
+}
+
+.dq-rating-panel .dq-saved-stars {
+    justify-content: center;
+}
+
+.dq-rating-kpi-star {
+    font-size: 22px;
+    color: #d97706;
+}
+
+.dq-rating-admin-panel {
+    margin-block: 16px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.dq-rating-admin-panel h2 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.dq-rating-distribution {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    align-items: center;
+    gap: 12px;
+    margin-block: 10px;
+    font-size: 13px;
+}
+
+.dq-rating-distribution progress {
+    width: 100%;
+    height: 8px;
+    accent-color: #f5b942;
+}
+
+.dq-rating-header,
+.dq-rating-review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dq-rating-header h2 {
+    margin: 0;
+}
+
+.dq-rating-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.dq-rating-filter select,
+.dq-rating-filter button {
+    box-sizing: border-box;
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+    padding-block: 0;
+}
+
+.dq-rating-review {
+    padding-block: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.dq-rating-comment {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.dq-ratings-empty {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 28px 12px;
+    color: #71717a;
+}
+
+.dq-ratings-empty svg {
+    width: 25px;
+    height: 25px;
+}

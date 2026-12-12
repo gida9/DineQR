@@ -1,0 +1,113 @@
+.dq-customer-services {
+    margin-block: 18px;
+}
+
+.dq-customer-services h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-block: 0 12px;
+}
+
+.dq-service-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.dq-service-actions form {
+    margin: 0;
+}
+
+.dq-service-actions button {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    padding: 10px;
+}
+
+.dq-service-actions svg,
+.dq-service-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.dq-service-success {
+    padding: 10px;
+    border-radius: 9px;
+    background: #e7f7ee;
+    color: #047857;
+    font-size: 13px;
+}
+
+.dq-service-board {
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    margin-block: 16px;
+}
+
+.dq-service-board:empty {
+    display: none;
+}
+
+.dq-service-heading,
+.dq-service-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dq-service-heading {
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.dq-service-heading h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.dq-service-card {
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-block: 8px;
+}
+
+.dq-service-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #fff2df;
+    color: #b45309;
+    border-radius: 9px;
+}
+
+.dq-service-details {
+    display: grid;
+    flex: 1;
+    gap: 3px;
+    font-size: 13px;
+}
+
+.dq-service-card form {
+    margin: 0;
+}
+
+.dq-service-card button {
+    font-size: 12px;
+    min-height: 34px;
+}
+
+@media (max-width: 420px) {
+    .dq-service-card {
+        flex-wrap: wrap;
+    }
+}

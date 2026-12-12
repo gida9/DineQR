@@ -1,0 +1,42 @@
+
+/* DINEQR ADMINISTRATION V1 */
+
+.dq-staff-list {
+    display: grid;
+    gap: 14px;
+}
+
+.dq-staff-card {
+    min-width: 0;
+}
+
+.dq-staff-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.dq-staff-identity > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dq-staff-identity p {
+    margin: 4px 0;
+}
+
+.dq-settings-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+@media(max-width: 550px) {
+    .dq-staff-identity {
+        flex-wrap: wrap;
+    }
+}

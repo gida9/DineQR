@@ -1,0 +1,403 @@
+
+/* DINEQR OPERATIONS — V7 DESIGN */
+
+.dq-station-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e9e9ed;
+    background: #fff;
+}
+
+.dq-station-content {
+    max-width: 1440px;
+    margin: auto;
+    padding: 24px;
+}
+
+.dq-station-login {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 28px;
+    border: 1px solid #e9e9ed;
+    border-radius: 14px;
+}
+
+.dq-kitchen-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.dq-station-column,
+.dq-station-card {
+    background: #fff;
+    border: 1px solid #e9e9ed;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.dq-station-card {
+    margin: 12px 0;
+}
+
+.dq-station-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid #f4f4f5;
+}
+
+.dq-station-item .dq-product-thumbnail {
+    width: 48px;
+    height: 48px;
+}
+
+.dq-table-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.dq-table-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #e9e9ed;
+    border-radius: 10px;
+    padding: 18px;
+    cursor: pointer;
+}
+
+.dq-table-choice:has(input:checked) {
+    border-color: #71717a;
+    background: #fafafa;
+}
+
+.dq-station-success,
+.dq-station-error {
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.dq-station-success {
+    background: #10b98120;
+    color: #047857;
+}
+
+.dq-station-error {
+    background: #ef444420;
+    color: #b91c1c;
+}
+
+@media (max-width: 1000px) {
+    .dq-kitchen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .dq-kitchen-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dq-station-content {
+        padding: 15px;
+    }
+
+    .dq-station-header {
+        flex-wrap: wrap;
+    }
+}
+
+/* DINEQR STATION SECURITY AND TABLE STATUS V1 */
+
+.dq-table-illustration {
+    width: 76px;
+    height: 68px;
+}
+
+.dq-table-choice.dq-table-available {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
+}
+
+.dq-table-choice.dq-table-occupied {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.dq-table-choice.dq-table-reserved {
+    background: #fefce8;
+    border-color: #fde68a;
+    color: #a16207;
+}
+
+.dq-table-choice:has(input:checked) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.dq-table-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    font-size: 12px;
+}
+
+.dq-table-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dq-table-legend span::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.dq-legend-available {
+    color: #059669;
+}
+
+.dq-legend-occupied {
+    color: #dc2626;
+}
+
+.dq-kitchen-order-identity {
+    background: #f7f7f8;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.dq-kitchen-table-name,
+.dq-kitchen-waiter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dq-kitchen-table-name strong {
+    font-size: 19px;
+    color: #171717;
+}
+
+.dq-kitchen-waiter {
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.dq-kitchen-waiter svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* DINEQR RESERVATIONS V2 */
+
+.dq-legend-reserved {
+    color: #a16207;
+}
+
+.dq-table-choice.dq-table-reserved {
+    background: #fefce8;
+    border-color: #fde68a;
+    color: #a16207;
+}
+
+.dq-table-choice:has(input:disabled) {
+    cursor: not-allowed;
+}
+
+.dq-table-choice.dq-table-disabled {
+    background: #f4f4f5;
+    color: #71717a;
+}
+
+.dq-reservation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.dq-reservation-card {
+    background: #fff;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.dq-reservation-card form {
+    margin-top: 14px;
+}
+
+.dq-reservation-card label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.dq-reservation-card button {
+    width: 100%;
+}
+
+.dq-station-illustration {
+    display: block;
+    width: 155px;
+    height: 145px;
+    margin: 0 auto 20px;
+}
+
+.dq-station-login h1,
+.dq-station-login > p {
+    text-align: center;
+}
+
+.dq-station-login button {
+    width: 100%;
+}
+
+
+/* DINEQR KITCHEN NOTIFICATIONS V1 */
+
+.dq-kitchen-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+#dq-sound-toggle[aria-pressed="true"] {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
+}
+
+
+/* DINEQR LIVE OPERATIONS V3 */
+
+.dq-waiter-toolbar,
+.dq-waiter-order-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.dq-waiter-order-heading > strong {
+    font-size: 17px;
+}
+
+#dq-waiter-orders {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+#dq-waiter-sound[aria-pressed="true"] {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
+}
+
+.dq-history-event {
+    position: relative;
+    border-inline-start: 2px solid #d4d4d8;
+    padding: 5px 14px 18px;
+}
+
+.dq-history-event strong {
+    font-size: 14px;
+}
+
+.dq-history-event p {
+    margin: 6px 0;
+}
+
+.dq-cancellation-panel {
+    margin: 18px 0;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.dq-cancellation-panel summary {
+    color: #b91c1c;
+    cursor: pointer;
+}
+
+.dq-danger-button {
+    background: #b91c1c;
+    color: #fff;
+    border-color: #b91c1c;
+}
+
+#customer-order[hidden] {
+    display: none !important;
+}
+
+/* Kitchen status colors — do not alter transitions or authorization. */
+.dq-kitchen-pending {background:#eff6ff;border-color:#bfdbfe;--dq-kitchen-accent:#2563eb;}
+.dq-kitchen-accepted {background:#f5f3ff;border-color:#ddd6fe;--dq-kitchen-accent:#7c3aed;}
+.dq-kitchen-preparing {background:#fffbeb;border-color:#fde68a;--dq-kitchen-accent:#b45309;}
+.dq-kitchen-ready {background:#ecfdf5;border-color:#a7f3d0;--dq-kitchen-accent:#047857;}
+.dq-kitchen-grid .dq-station-column h3 {color:var(--dq-kitchen-accent,#171717);}
+.dq-kitchen-grid .dq-station-card form button {width:100%;background:var(--dq-kitchen-accent,#171717);color:white;border-color:transparent;}
+.dq-table-grid .dq-table-choice {min-height:120px;justify-content:center;}
+
+
+/* DINEQR ORDER MODIFIER SNAPSHOTS V6.4 */
+
+.dq-order-modifiers {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: start;
+}
+
+.dq-order-modifier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+.dq-order-modifier > span {
+    color: inherit;
+}
+
+.dq-order-modifier-price {
+    direction: ltr;
+    white-space: nowrap;
+    opacity: .8;
+    font-size: 11px;
+}
+
+.dq-order-modifier-total {
+    display: block;
+    font-size: 11px;
+    opacity: .8;
+    margin-block: 4px;
+}
+

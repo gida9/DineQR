@@ -1,0 +1,1264 @@
+/* DINEQR WORKSPACE V1 */
+
+.workspace-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    background: #fff;
+}
+
+.workspace-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-inline-end: 1px solid var(--border);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    background: #fff;
+}
+
+.workspace-restaurant {
+    display: grid;
+    gap: 7px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.workspace-restaurant .muted {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.workspace-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.workspace-nav small {
+    padding: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    border-radius: 8px;
+    color: #52525b;
+    font-size: 13px;
+}
+
+.nav-item:hover,
+.nav-active {
+    background: var(--pink-soft);
+    color: #a81569;
+}
+
+.nav-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: grid;
+    gap: 12px;
+    padding: 10px;
+}
+
+.workspace-main {
+    min-width: 0;
+}
+
+.workspace-topbar {
+    min-height: 72px;
+    padding: 16px 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.workspace-content {
+    padding: 28px 30px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.panel {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    background: #fff;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.management-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.product-card {
+    padding: 14px;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.product-card .status-pill {
+    margin-inline-start: 6px;
+}
+
+.product-image {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.form-action {
+    margin-top: 18px;
+}
+
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.notice {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+details {
+    margin-top: 16px;
+}
+
+summary {
+    cursor: pointer;
+    color: #a81569;
+    font-weight: 600;
+}
+
+.checkbox {
+    width: auto;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+@media (max-width: 850px) {
+    .workspace-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workspace-sidebar {
+        position: relative;
+        height: auto;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .workspace-content {
+        padding: 20px 16px;
+    }
+
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* MENU BUILDER */
+
+.builder-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.builder-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.3fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.builder-settings h2:not(:first-child) {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.color-option {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.color-option label {
+    margin: 0 0 8px;
+    font-size: 12px;
+}
+
+.color-option input {
+    height: 42px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.preview-panel {
+    position: sticky;
+    top: 20px;
+}
+
+.menu-preview {
+    display: block;
+    width: 100%;
+    height: 650px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+@media (max-width: 1000px) {
+    .builder-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-panel {
+        position: static;
+    }
+}
+
+
+/* DINEQR WORKSPACE V6.1 */
+
+.workspace-sidebar,
+.workspace-topbar {
+    background: #ffffff;
+}
+
+.workspace-nav {
+    gap: 5px;
+}
+
+.nav-item {
+    color: #52525b;
+    background: transparent;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    transition: background .12s ease;
+}
+
+.nav-item:hover {
+    background: #f5f5f5;
+    color: #171717;
+}
+
+.nav-item.nav-active,
+.nav-item.nav-active:hover {
+    background: #f1f1f3;
+    color: #171717;
+    font-weight: 600;
+}
+
+.nav-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.nav-icon .dq-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.sidebar-bottom a {
+    color: #52525b;
+}
+
+.panel,
+.product-card,
+.panel:hover,
+.product-card:hover {
+    background: #ffffff;
+    border-color: var(--border);
+    box-shadow: none;
+    transform: none;
+    transition: none;
+}
+
+summary {
+    color: #52525b;
+}
+
+/* DINEQR WORKSPACE POLISH V7 */
+
+.workspace-shell {
+    grid-template-columns: 238px minmax(0, 1fr);
+}
+
+.workspace-sidebar {
+    padding: 22px 15px;
+    gap: 24px;
+    background: #ffffff;
+}
+
+.workspace-nav {
+    gap: 4px;
+}
+
+.workspace-nav small {
+    padding: 8px 12px;
+    font-size: 10px;
+    color: #a1a1aa;
+}
+
+.nav-item {
+    position: relative;
+    gap: 11px;
+    min-height: 43px;
+    padding: 10px 12px;
+    color: #52525b;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 450;
+}
+
+.nav-icon {
+    width: 23px;
+    height: 23px;
+    border-radius: 0;
+    background: transparent;
+    color: #71717a;
+}
+
+.nav-icon .dq-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.nav-item:hover {
+    background: #f7f7f8;
+    color: #171717;
+}
+
+.nav-item.nav-active,
+.nav-item.nav-active:hover {
+    background: #f4f4f5;
+    color: #171717;
+    font-weight: 600;
+}
+
+.nav-active .nav-icon,
+.nav-item:hover .nav-icon {
+    color: #171717;
+    background: transparent;
+}
+
+.nav-active::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 4px;
+    background: #e62297;
+}
+
+.workspace-content {
+    padding: 28px 30px;
+}
+
+.table-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.table-summary-grid .stat-card {
+    margin-bottom: 0;
+}
+
+.panel {
+    border: 1px solid #e9e9ed;
+    border-radius: 11px;
+    box-shadow: none;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.empty-state .module-icon {
+    margin: 0 auto 10px;
+    width: 46px;
+    height: 46px;
+}
+
+.empty-state h3 {
+    margin: 10px 0 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+.preview-panel .menu-preview {
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+@media (max-width: 850px) {
+    .workspace-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workspace-content {
+        padding: 20px 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .table-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.table-qr-image {
+    display: block;
+    width: 170px;
+    max-width: 100%;
+    margin: 20px auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+
+/* DINEQR PRODUCT IMAGE UPLOAD V1 */
+
+.dq-image-upload {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #fff;
+    border: 1px dashed #d4d4d8;
+    border-radius: 10px;
+    margin: 10px 0;
+    grid-column: 1 / -1;
+}
+
+.dq-image-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    border-radius: 9px;
+    background: #f5358820;
+    color: #e62297;
+    overflow: hidden;
+}
+
+.dq-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dq-image-preview [hidden] {
+    display: none;
+}
+
+.dq-image-preview svg {
+    width: 27px;
+    height: 27px;
+}
+
+.dq-image-upload-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.dq-image-upload-control strong,
+.dq-image-upload-control small {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.dq-image-upload-control input {
+    width: 100%;
+}
+
+.dq-image-message {
+    font-size: 11px;
+    color: #71717a;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .dq-image-upload {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dq-image-preview {
+        margin: auto;
+    }
+}
+
+
+/* DINEQR COMPACT MANAGEMENT V1 */
+
+.dq-admin-table-grid,
+.dq-admin-product-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    align-items: start;
+    gap: 16px;
+}
+
+.dq-admin-table-card,
+.dq-admin-product-card {
+    min-width: 0;
+    max-width: 420px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e5e5e9;
+    border-radius: 14px;
+}
+
+.dq-admin-table-card h2 {
+    margin: 10px 0 4px;
+    font-size: 17px;
+}
+
+.dq-admin-table-card .table-qr-image {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    margin: 18px auto;
+    padding: 8px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.dq-admin-table-card input[readonly] {
+    font-size: 11px;
+    text-overflow: ellipsis;
+    min-width: 0;
+    width: 100%;
+}
+
+.dq-admin-table-card .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dq-admin-table-card .action-row .button,
+.dq-admin-table-card .action-row button {
+    font-size: 12px;
+    padding: 9px 12px;
+}
+
+.dq-admin-table-card .dq-publish-warning {
+    background: #fff7ed;
+    color: #b45309;
+    border-color: #fed7aa;
+}
+
+.dq-admin-product-card .product-image {
+    display: block;
+    height: 160px;
+    width: 100%;
+    object-fit: contain;
+    background: #f8f8fa;
+    border-radius: 10px;
+}
+
+.dq-admin-product-card h3 {
+    margin: 14px 0 6px;
+    font-size: 16px;
+}
+
+.dq-admin-product-card details {
+    margin-top: 14px;
+    border-top: 1px solid #ededf0;
+    padding-top: 12px;
+}
+
+.dq-admin-product-card:has(details[open]) {
+    grid-column: 1 / -1;
+    max-width: 780px;
+}
+
+.dq-admin-product-card:has(details[open]) .product-image {
+    max-width: 220px;
+}
+
+.dq-image-preview img:not([hidden]) + svg,
+.dq-image-preview:has(img:not([hidden])) svg {
+    display: none;
+}
+
+.dq-image-preview img {
+    object-fit: contain;
+}
+
+@media (max-width: 640px) {
+    .dq-admin-table-grid,
+    .dq-admin-product-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dq-admin-table-card,
+    .dq-admin-product-card {
+        max-width: none;
+    }
+}
+
+
+/* DINEQR COMPACT KPI V2 */
+
+.dq-table-kpi-v2 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px !important;
+    align-items: stretch;
+}
+
+.dq-table-kpi-v2 > * {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    align-content: center;
+    column-gap: 12px !important;
+    row-gap: 3px !important;
+    padding: 12px 15px !important;
+    min-height: 72px !important;
+    height: auto !important;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.dq-table-kpi-v2 > * > :first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+}
+
+.dq-table-kpi-v2 > * > :not(:first-child) {
+    grid-column: 2;
+    margin: 0 !important;
+}
+
+.dq-table-kpi-v2 strong,
+.dq-table-kpi-v2 .stat-value,
+.dq-table-kpi-v2 h2,
+.dq-table-kpi-v2 h3 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+}
+
+.dq-table-kpi-v2 small,
+.dq-table-kpi-v2 p,
+.dq-table-kpi-v2 .stat-label {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+}
+
+.dq-table-kpi-v2 svg {
+    width: 17px !important;
+    height: 17px !important;
+}
+
+@media (max-width: 650px) {
+    .dq-table-kpi-v2 {
+        grid-template-columns: 1fr;
+        gap: 8px !important;
+    }
+}
+
+
+/* DINEQR INLINE ADD TABLE V1 */
+
+form.dq-inline-add-table {
+    display: flex !important;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px !important;
+    margin-top: 12px !important;
+}
+
+form.dq-inline-add-table > div:has(input),
+form.dq-inline-add-table > div:has(select) {
+    flex: 1 1 300px;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+form.dq-inline-add-table > label {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+form.dq-inline-add-table > div:has(button):not(:has(input)) {
+    flex: 0 0 auto;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+form.dq-inline-add-table button {
+    white-space: nowrap;
+    min-height: 42px;
+    margin: 0 !important;
+}
+
+form.dq-inline-add-table input,
+form.dq-inline-add-table select {
+    min-height: 42px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0 !important;
+}
+
+form.dq-inline-add-table .form-grid {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.panel:has(form.dq-inline-add-table) {
+    padding: 18px 22px !important;
+}
+
+.panel:has(form.dq-inline-add-table) h2 {
+    margin-bottom: 12px !important;
+}
+
+@media (max-width: 850px) {
+    form.dq-inline-add-table {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    form.dq-inline-add-table > div,
+    form.dq-inline-add-table > label {
+        flex: auto !important;
+        width: 100%;
+    }
+
+    form.dq-inline-add-table button {
+        width: 100%;
+    }
+}
+
+
+/* DINEQR UNIFIED COMPACT KPI V3 */
+
+.stats-grid.dq-compact-kpis {
+    display: grid !important;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px !important;
+    margin-block: 20px !important;
+    align-items: stretch;
+}
+
+.dq-compact-kpis > .stat-card {
+    display: grid !important;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    align-content: center;
+    column-gap: 12px !important;
+    row-gap: 3px !important;
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 12px 15px !important;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e5e5e9;
+    box-shadow: none;
+}
+
+.dq-compact-kpis .stat-card > .kpi-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+}
+
+.dq-compact-kpis .kpi-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.dq-compact-kpis .stat-card > span {
+    grid-column: 2;
+    margin: 0 !important;
+    color: #71717a;
+    font-size: 12px !important;
+    line-height: 1.4;
+}
+
+.dq-compact-kpis .stat-card > strong {
+    grid-column: 2;
+    margin: 0 !important;
+    font-size: 22px !important;
+    font-weight: 650;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Drive-Thru inline form */
+
+form.dq-drive-create-inline {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+    margin: 12px 0 0 !important;
+}
+
+.dq-drive-create-inline > label {
+    margin: 0 !important;
+    min-width: 0;
+}
+
+.dq-drive-create-inline input {
+    width: 100%;
+    min-height: 42px;
+    margin-bottom: 0 !important;
+    box-sizing: border-box;
+}
+
+.dq-drive-create-inline button {
+    min-height: 42px;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+/* Reports */
+
+.dq-report-filter {
+    padding: 16px;
+    border: 1px solid #e5e5e9;
+    border-radius: 12px;
+    background: #fff;
+    align-items: end;
+    margin-block: 20px;
+}
+
+.dq-report-panels {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.dq-report-panel {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e5e5e9;
+    border-radius: 14px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.dq-report-panel:last-child {
+    grid-column: 1 / -1;
+}
+
+.dq-report-panel h2 {
+    font-size: 16px;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ededf0;
+}
+
+.dq-report-panel .dq-finance-card {
+    padding: 12px;
+    border-radius: 9px;
+    background: #fafafa;
+    margin-bottom: 10px;
+}
+
+.dq-report-panel .dq-finance-card:last-child {
+    margin-bottom: 0;
+}
+
+.dq-report-panel .dq-finance-card p {
+    font-size: 13px;
+    margin-block: 8px;
+}
+
+.dq-report-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    gap: 10px;
+    color: #71717a;
+    text-align: center;
+    font-size: 13px;
+}
+
+.dq-report-empty svg {
+    width: 24px;
+    height: 24px;
+    color: #a1a1aa;
+}
+
+.dq-report-empty p {
+    margin: 0;
+}
+
+@media(max-width: 900px) {
+    .dq-report-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .stats-grid.dq-compact-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dq-compact-kpis > .stat-card {
+        padding: 10px !important;
+        column-gap: 8px !important;
+        grid-template-columns: 30px minmax(0, 1fr);
+    }
+
+    .dq-compact-kpis .stat-card > .kpi-icon {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    form.dq-drive-create-inline {
+        grid-template-columns: 1fr;
+    }
+
+    .dq-drive-create-inline button {
+        width: 100%;
+    }
+}
+
+
+/* DINEQR PRODUCT OPTIONS V6.2 */
+
+.dq-product-options-link {
+    display: inline-flex;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    margin-block: 7px;
+}
+
+.dq-product-options-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* DINEQR ORDER MODIFIER SNAPSHOTS V6.4 */
+
+.dq-order-modifiers {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: start;
+}
+
+.dq-order-modifier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+.dq-order-modifier > span {
+    color: inherit;
+}
+
+.dq-order-modifier-price {
+    direction: ltr;
+    white-space: nowrap;
+    opacity: .8;
+    font-size: 11px;
+}
+
+.dq-order-modifier-total {
+    display: block;
+    font-size: 11px;
+    opacity: .8;
+    margin-block: 4px;
+}
+
+
+
+/* DINEQR UNIFIED QR CARDS V1 */
+
+.workspace-content .dq-admin-table-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 265px), 1fr)
+    );
+    gap: 14px;
+    align-items: start;
+}
+
+.workspace-content .dq-admin-table-card {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 16px;
+    margin: 0;
+    border: 1px solid #e5e5e9;
+    border-radius: 14px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.dq-qr-card-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.dq-qr-card-header .module-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.dq-qr-card-header .module-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.dq-qr-card-meta {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+.dq-admin-table-card .dq-qr-card-meta h2 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.dq-qr-card-meta p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dq-qr-card-header .status-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 10px;
+    margin: 0;
+    padding: 5px 8px;
+    align-self: center;
+}
+
+.dq-admin-table-card .table-qr-image {
+    display: block;
+    width: 142px;
+    height: 142px;
+    max-width: 100%;
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 8px;
+    margin: 14px auto;
+    background: #fff;
+    border: 1px solid #e9e9ed;
+    border-radius: 10px;
+}
+
+.dq-admin-table-card > label {
+    display: block;
+    font-size: 11px;
+    margin: 8px 0 5px;
+}
+
+.dq-admin-table-card input[readonly] {
+    box-sizing: border-box;
+    height: 36px;
+    min-height: 36px;
+    width: 100%;
+    margin: 0 0 10px;
+    font-size: 11px;
+    direction: ltr;
+    text-align: start;
+    text-overflow: ellipsis;
+}
+
+.workspace-content .dq-admin-table-card .action-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 7px 0 0;
+    align-items: stretch;
+}
+
+.dq-admin-table-card .action-row form {
+    display: flex;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.dq-admin-table-card .action-row button,
+.dq-admin-table-card .action-row .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    height: auto;
+    margin: 0;
+    padding: 7px 6px;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.4;
+    border-radius: 8px;
+}
+
+.dq-admin-table-card .action-row
+form:has(input[value="DELETE"]) button {
+    color: #b91c1c;
+}
+
+.workspace-content .dq-drive-secondary-actions {
+    grid-template-columns: 1fr !important;
+}
+
+.dq-qr-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 24px;
+}
+
+@media(max-width: 480px) {
+    .workspace-content .dq-admin-table-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dq-qr-card-header {
+        gap: 8px;
+    }
+}
+

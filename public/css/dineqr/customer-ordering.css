@@ -1,0 +1,581 @@
+
+/* DINEQR CUSTOMER EXPERIENCE */
+
+.customer-top {
+    padding: 10px 18px;
+    border-bottom: 1px solid #ededf0;
+    background: #fff;
+}
+
+.customer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 1080px;
+    min-height: 54px;
+    margin: auto;
+}
+
+.customer-brand strong {
+    font-size: 18px;
+}
+
+.customer-brand .status-pill {
+    margin-inline-start: auto;
+}
+
+.customer-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.customer-content {
+    width: 100%;
+    max-width: 1080px;
+    margin: auto;
+    padding: 20px 18px 120px;
+}
+
+.customer-categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 16px 0;
+}
+
+.customer-categories a {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 15px;
+    white-space: nowrap;
+}
+
+.customer-products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.customer-product {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e9e9ed;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.customer-product[hidden] {
+    display: none;
+}
+
+.dish-image {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #f4f4f5;
+}
+
+.dish-image .dq-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.dish-body {
+    padding: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dish-body h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0;
+}
+
+.qty-control button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.customer-cart {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid color-mix(in srgb, var(--dq-theme-heading-color,#171717) 14%, transparent);
+    border-radius: 16px;
+    background: var(--dq-theme-background-color,#fafafa);
+    padding: 16px;
+    margin-block: 16px;
+}
+
+.customer-cart strong {
+    display: block;
+    font-size: 20px;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .customer-products {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .customer-products {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+    }
+}
+
+
+/* DINEQR CUSTOMER LANDING V1 */
+
+.dq-customer-page {
+    background: #fff;
+    min-height: 100vh;
+}
+
+.dq-landing {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding: 24px 18px;
+}
+
+.dq-landing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0 20px;
+}
+
+.dq-landing-header .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dq-landing-header .status-pill svg {
+    width: 16px;
+    height: 16px;
+}
+
+.dq-landing-actions {
+    display: grid;
+    gap: 14px;
+}
+
+.dq-landing-action {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 16px;
+    border: 1px solid #e4e4e7;
+    border-radius: 13px;
+    background: #fff;
+    color: #171717;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.dq-action-icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    border-radius: 11px;
+    flex-shrink: 0;
+}
+
+.dq-action-icon .dq-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.dq-action-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.dq-action-content strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.dq-action-content small {
+    display: block;
+    color: #71717a;
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.dq-landing-action > svg {
+    color: #a1a1aa;
+    width: 17px;
+}
+
+.dq-powered {
+    text-align: center;
+    margin-top: 45px;
+    font-size: 11px;
+    color: #a1a1aa;
+}
+
+.dq-powered strong {
+    color: #52525b;
+}
+
+.dq-customer-navigation {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+.dq-customer-navigation a {
+    padding: 12px 15px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.dq-customer-nav-active {
+    font-weight: 600;
+    border-bottom: 2px solid #e62297;
+}
+
+.dq-back-link {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.dq-bill-panel {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #e9e9ed;
+    border-radius: 20px;
+}
+
+.dq-bill-total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 0;
+}
+
+.dq-bill-total > strong {
+    font-size: 31px;
+    color: #171717;
+    font-weight: 650;
+}
+
+.dq-bill-order {
+    border-top: 1px solid #e4e4e7;
+    padding: 18px 0;
+}
+
+.dq-bill-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.dq-payment-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 15px;
+    border-radius: 9px;
+    background: #f5f5f5;
+}
+
+.dq-payment-notice p {
+    margin: 5px 0 0;
+}
+
+.dq-empty-bill {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.dq-empty-bill .dq-action-icon {
+    margin: 0 auto 12px;
+}
+
+
+/* DINEQR VISUAL BILLING V1 */
+
+.dq-bill-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f3;
+}
+
+.dq-product-thumbnail {
+    display: block;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    border: 1px solid #e9e9ed;
+}
+
+.dq-product-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dq-product-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.dq-product-placeholder .dq-icon {
+    width: 25px;
+    height: 25px;
+}
+
+.dq-bill-product-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dq-bill-product-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dq-bill-product-info small {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.dq-bill-product-price {
+    font-size: 13px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* DINEQR CUSTOMER EXPERIENCE V4 */
+
+.dq-cart-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 0;
+    flex-wrap: wrap;
+}
+
+.dq-cart-tools p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.dq-order-progress {
+    text-align: start;
+    padding: 15px 0;
+}
+
+.dq-progress-step {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 13px;
+    min-height: 49px;
+    font-size: 13px;
+}
+
+.dq-progress-icon {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #f4f4f5;
+    color: #71717a;
+    border: 1px solid #e4e4e7;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.dq-progress-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.dq-progress-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 30px;
+    height: 35px;
+    width: 1px;
+    background: #e4e4e7;
+}
+
+.dq-progress-done .dq-progress-icon {
+    background: #ecfdf5;
+    color: #059669;
+    border-color: #a7f3d0;
+}
+
+.dq-progress-current .dq-progress-icon {
+    background: #fef3c7;
+    color: #a16207;
+    border-color: #fde68a;
+}
+
+.dq-progress-current {
+    color: #171717;
+    font-weight: 600;
+}
+
+.dq-progress-waiting {
+    color: #a1a1aa;
+}
+
+.dq-order-cancelled {
+    padding: 15px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border-radius: 10px;
+}
+
+#dq-customer-tracking {
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+#dq-tracking-message {
+    font-size: 12px;
+}
+
+
+/* Independent customer cart step */
+
+.dq-cart-page #menu-search,
+.dq-cart-page .customer-categories {
+    display: none;
+}
+
+.dq-cart-page .customer-products {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dq-cart-page .customer-product {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.dq-cart-page .dish-image {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+}
+
+.dq-cart-page [hidden] {
+    display: none !important;
+}
+
+.dq-cart-back {
+    display: inline-block;
+    margin: 12px 0;
+    color: inherit;
+    font-size: 14px;
+}
+
+#dq-empty-cart {
+    padding: 24px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .dq-cart-page .customer-product {
+        grid-template-columns: 85px minmax(0, 1fr);
+    }
+}
+
+
+/* DINEQR ORDER MODIFIER SNAPSHOTS V6.4 */
+
+.dq-order-modifiers {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: start;
+}
+
+.dq-order-modifier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+.dq-order-modifier > span {
+    color: inherit;
+}
+
+.dq-order-modifier-price {
+    direction: ltr;
+    white-space: nowrap;
+    opacity: .8;
+    font-size: 11px;
+}
+
+.dq-order-modifier-total {
+    display: block;
+    font-size: 11px;
+    opacity: .8;
+    margin-block: 4px;
+}
+
