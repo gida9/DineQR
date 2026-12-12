@@ -103,16 +103,34 @@ final class OrderService
                     ->findOrFail($tokenId);
             }
 
-            $existing = $restaurant->orders()
+            // public_id is unique across all orders, so look it up on its own.
+            // An exact replay returns the original order; the same reference
+            // reused for a different table or origin (e.g. a form restored by
+            // the browser's Back button) is refused instead of hitting the
+            // unique index with a server error.
+            $existing = QrOrder::query()
                 ->where('public_id', $reference)
-                ->where('table_id', $tableId)
-                ->where('token_id', $token?->id)
-                ->where('waiter_link_id', $waiter?->id)
-                ->where('created_by_user_id', $employee?->id)
+                ->lockForUpdate()
                 ->first();
 
             if ($existing) {
-                return $existing;
+                $same = fn ($stored, $given) => $stored === null
+                    ? $given === null
+                    : $given !== null && (int) $stored === (int) $given;
+
+                if (
+                    $same($existing->restaurant_id, $restaurant->id) &&
+                    $same($existing->table_id, $tableId) &&
+                    $same($existing->token_id, $token?->id) &&
+                    $same($existing->waiter_link_id, $waiter?->id) &&
+                    $same($existing->created_by_user_id, $employee?->id)
+                ) {
+                    return $existing;
+                }
+
+                throw ValidationException::withMessages([
+                    'items' => __('This order was already sent. Reload the page to start a new order.'),
+                ]);
             }
 
             $rows = [];

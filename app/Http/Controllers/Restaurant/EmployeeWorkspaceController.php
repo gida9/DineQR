@@ -70,7 +70,7 @@ final class EmployeeWorkspaceController extends Controller
             $data['status']
         );
 
-        return $this->updated($request, $updated->status);
+        return $this->updated($request, $restaurant, 'kitchen', $updated->status);
     }
 
     // ----- Waiter ----------------------------------------------------------
@@ -169,7 +169,11 @@ final class EmployeeWorkspaceController extends Controller
             $user
         );
 
-        return back()->with('success', __('Order sent to kitchen.'));
+        // Explicit target: back() would follow the session's previous URL,
+        // which the live feed polling overwrites with the JSON feed.
+        return redirect()
+            ->route('restaurants.work.waiter', $restaurant)
+            ->with('success', __('Order sent to kitchen.'));
     }
 
     public function waiterStatus(
@@ -190,7 +194,7 @@ final class EmployeeWorkspaceController extends Controller
             $data['status']
         );
 
-        return $this->updated($request, $updated->status);
+        return $this->updated($request, $restaurant, 'waiter', $updated->status);
     }
 
     public function resolveService(
@@ -209,7 +213,9 @@ final class EmployeeWorkspaceController extends Controller
             return response()->json(['success' => true]);
         }
 
-        return back()->with('success', __('Request resolved.'));
+        return redirect()
+            ->route('restaurants.work.waiter', $restaurant)
+            ->with('success', __('Request resolved.'));
     }
 
     // ----- Cashier ---------------------------------------------------------
@@ -260,8 +266,12 @@ final class EmployeeWorkspaceController extends Controller
         return $restaurant->id.':'.$userId;
     }
 
-    private function updated(Request $request, string $status)
-    {
+    private function updated(
+        Request $request,
+        QrRestaurant $restaurant,
+        string $workspace,
+        string $status
+    ) {
         if ($request->expectsJson()) {
             return response()->json([
                 'success' => true,
@@ -269,7 +279,9 @@ final class EmployeeWorkspaceController extends Controller
             ]);
         }
 
-        return back()->with('success', __('Order updated.'));
+        return redirect()
+            ->route('restaurants.work.'.$workspace, $restaurant)
+            ->with('success', __('Order updated.'));
     }
 
     private function screen(string $view, array $data)

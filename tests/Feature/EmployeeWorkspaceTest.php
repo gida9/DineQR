@@ -623,6 +623,176 @@ final class EmployeeWorkspaceTest extends TestCase
         $this->assertNotNull($mine);
     }
 
+    // ----- Redirects after live-feed polling --------------------------------
+    // Workspace pages send no Referer, and the feed is polled in the
+    // background, so "back()" would land on the JSON feed.
+
+    public function test_waiter_order_returns_to_workspace_after_feed_polling(): void
+    {
+        $f = $this->restaurant();
+        $slug = $f['restaurant']->slug;
+        $waiter = $this->member($f['restaurant'], 'waiter');
+
+        $reference = $this->issueWaiterReference($f, $waiter);
+
+        // A plain background poll, as an older cached script would send it.
+        $this->get(route('restaurants.work.waiter.feed', $slug))->assertOk();
+
+        $this->post(
+            route('restaurants.work.waiter.orders', $slug),
+            $this->waiterPayload($f, $reference)
+        )->assertRedirect(route('restaurants.work.waiter', $slug))
+         ->assertSessionHasNoErrors();
+
+        $this->assertSame(1, DB::table('qr_orders')->count());
+    }
+
+    public function test_form_status_changes_return_to_their_workspace(): void
+    {
+        $f = $this->restaurant();
+        $slug = $f['restaurant']->slug;
+
+        $pending = $this->order($f, 'pending');
+        $ready = $this->order($f, 'ready');
+        $request = $this->serviceRequest($f);
+
+        $this->actingAs($this->member($f['restaurant'], 'kitchen'));
+        $this->get(route('restaurants.work.kitchen.feed', $slug))->assertOk();
+        $this->post($this->kitchenStatus($f, $pending), ['status' => 'accepted'])
+            ->assertRedirect(route('restaurants.work.kitchen', $slug));
+
+        $this->actingAs($this->member($f['restaurant'], 'waiter'));
+        $this->get(route('restaurants.work.waiter.feed', $slug))->assertOk();
+        $this->post($this->waiterStatus($f, $ready), ['status' => 'served'])
+            ->assertRedirect(route('restaurants.work.waiter', $slug));
+        $this->post(route('restaurants.work.waiter.services.resolve', [$slug, $request]))
+            ->assertRedirect(route('restaurants.work.waiter', $slug));
+    }
+
+    public function test_ajax_feed_polling_keeps_station_order_redirect(): void
+    {
+        $f = $this->restaurant();
+        $waiter = $this->station($f, 'waiter');
+
+        $reference = $this->get(route('stations.open', ['waiter', $waiter['code']]))
+            ->assertOk()
+            ->viewData('reference');
+
+        // The station script now marks its polling as AJAX.
+        $this->getJson(
+            route('stations.waiter-feed', $waiter['code']),
+            ['X-Requested-With' => 'XMLHttpRequest']
+        )->assertOk();
+
+        $this->post(
+            route('stations.order', $waiter['code']),
+            $this->waiterPayload($f, $reference)
+        )->assertRedirect(route('stations.open', ['waiter', $waiter['code']]));
+    }
+
+    // ----- Reused order reference ------------------------------------------
+    // Browser Back can restore the order form with an already-used reference.
+
+    private function secondTable(array $f): int
+    {
+        return DB::table('qr_tables')->insertGetId([
+            'restaurant_id' => $f['restaurant']->id,
+            'name' => 'Second Table',
+            'code' => 'T'.Str::upper(Str::random(5)),
+            'capacity' => 2,
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    }
+
+    public function test_reused_reference_for_another_table_is_refused_cleanly(): void
+    {
+        $f = $this->restaurant();
+        $slug = $f['restaurant']->slug;
+        $waiter = $this->member($f['restaurant'], 'waiter');
+        $other = $this->secondTable($f);
+
+        $reference = $this->issueWaiterReference($f, $waiter);
+        $url = route('restaurants.work.waiter.orders', $slug);
+
+        $this->post($url, $this->waiterPayload($f, $reference))
+            ->assertRedirect(route('restaurants.work.waiter', $slug));
+
+        // Same reference, different table: a clear error, not a 500.
+        $payload = $this->waiterPayload($f, $reference);
+        $payload['table_id'] = $other;
+
+        $this->postJson($url, $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('items');
+
+        $this->from(route('restaurants.work.waiter', $slug))
+            ->post($url, $payload)
+            ->assertRedirect(route('restaurants.work.waiter', $slug))
+            ->assertSessionHasErrors('items');
+
+        // Exact replay is still accepted silently.
+        $this->post($url, $this->waiterPayload($f, $reference))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(1, DB::table('qr_orders')->count());
+        $this->assertSame(
+            $f['table'],
+            (int) DB::table('qr_orders')->value('table_id')
+        );
+    }
+
+    public function test_reused_station_reference_for_another_table_is_refused_cleanly(): void
+    {
+        $f = $this->restaurant();
+        $other = $this->secondTable($f);
+        $waiter = $this->station($f, 'waiter');
+
+        $reference = $this->get(route('stations.open', ['waiter', $waiter['code']]))
+            ->viewData('reference');
+        $url = route('stations.order', $waiter['code']);
+
+        $this->post($url, $this->waiterPayload($f, $reference))
+            ->assertSessionHasNoErrors();
+
+        $payload = $this->waiterPayload($f, $reference);
+        $payload['table_id'] = $other;
+
+        $this->postJson($url, $payload)->assertUnprocessable();
+
+        $this->assertSame(1, DB::table('qr_orders')->count());
+    }
+
+    public function test_qr_reference_cannot_be_reused_by_an_employee(): void
+    {
+        $f = $this->restaurant();
+        $slug = $f['restaurant']->slug;
+
+        $reference = $this->get(route('customer.table.browse', $f['token']))
+            ->viewData('reference');
+
+        $this->post(route('customer.order.store', $f['token']), [
+            'reference' => $reference,
+            'items' => [['product_id' => $f['product']->id, 'qty' => 1]],
+        ])->assertRedirect(route('customer.order.show', $reference));
+
+        // An employee whose session somehow holds that same reference.
+        $waiter = $this->member($f['restaurant'], 'waiter');
+
+        $this->actingAs($waiter)
+            ->withSession(['dqwork.checkout.'.$reference => $f['restaurant']->id.':'.$waiter->id])
+            ->postJson(
+                route('restaurants.work.waiter.orders', $slug),
+                $this->waiterPayload($f, $reference)
+            )->assertUnprocessable();
+
+        $order = DB::table('qr_orders')->sole();
+        $this->assertSame('qr', $order->source);
+        $this->assertNull($order->created_by_user_id);
+    }
+
     // ----- 11. Waiter marks orders as served -------------------------------
 
     public function test_waiter_marks_ready_order_served(): void

@@ -274,3 +274,20 @@ form.dq-live-order-filter > select option {
     font-size: 18px;
     font-variant-numeric: tabular-nums;
 }
+
+/* ITEM-BASED PAYMENT — READABLE PRODUCT ROWS */
+:has(> .dq-item-payment-control) {
+    flex-wrap: wrap;
+}
+
+:has(> .dq-item-payment-control) > .dq-bill-product-info {
+    flex: 1 1 180px;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+:has(> .dq-item-payment-control) > .dq-item-payment-control {
+    flex: 1 1 100%;
+    order: 10;
+    margin-top: 4px;
+}

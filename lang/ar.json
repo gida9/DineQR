@@ -588,5 +588,6 @@
     "Order updated.": "تم تحديث الطلب.",
     "Request resolved.": "تمت معالجة الطلب.",
     "This order status change is not allowed.": "لا يُسمح بهذا التغيير في حالة الطلب.",
-    "This request was already handled.": "تمت معالجة هذا الطلب مسبقًا."
+    "This request was already handled.": "تمت معالجة هذا الطلب مسبقًا.",
+    "This order was already sent. Reload the page to start a new order.": "تم إرسال هذا الطلب مسبقًا. أعد تحميل الصفحة لبدء طلب جديد."
 }

@@ -117,7 +117,10 @@
             const response = await fetch(board.dataset.feed, {
                 credentials: 'same-origin',
                 cache: 'no-store',
-                headers: { Accept: 'application/json' }
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
             });
 
             if ([403, 404, 419].includes(response.status)) {
@@ -182,7 +185,10 @@
                 method: 'POST',
                 body: new FormData(form),
                 credentials: 'same-origin',
-                headers: { Accept: 'application/json' }
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
             });
 
             if (!response.ok) {
@@ -216,7 +222,10 @@
                 method: 'POST',
                 body: new FormData(event.target),
                 credentials: 'same-origin',
-                headers: { Accept: 'application/json' }
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
             });
 
             if (!response.ok || response.redirected) {

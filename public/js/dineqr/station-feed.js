@@ -100,7 +100,9 @@
         try {
             const response = await fetch(board.dataset.url, {
                 credentials: 'same-origin',
-                cache: 'no-store'
+                cache: 'no-store',
+                // Keeps Laravel from saving the feed as the "previous" page.
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
             });
 
             if (!response.ok || response.redirected) {
@@ -132,7 +134,10 @@
                 method: 'POST',
                 body: new FormData(form),
                 credentials: 'same-origin',
-                headers: { Accept: 'application/json' }
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
             });
 
             if (!response.ok) {
