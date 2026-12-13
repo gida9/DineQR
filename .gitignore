@@ -28,3 +28,21 @@ Thumbs.db
 
 # Local-only files
 /README.laravel-backup.md
+
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+.env.*
+!.env.example
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.pem
+*.key
+.env.*
+!.env.example
+app/Http/Controllers/Restaurant/*backup*
